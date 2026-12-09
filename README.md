@@ -73,3 +73,20 @@ Une implementation locale est acceptable. Les services suivants sont facultatifs
 ## Licence des donnees
 
 Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+
+## VeriClaim Part 1: intake to EvidenceStore
+
+The Part 1 implementation validates a dossier, extracts fields from its JSON form and estimate documents, validates image files, and writes traceable evidence. It does not make coverage or fraud decisions.
+
+From the repository root, install dependencies and run the sample:
+
+```powershell
+python -m pip install -r src/requirements.txt
+python -m src.pipeline data/sample-claim
+```
+
+The command prints the EvidenceStore JSON and writes a copy under `outputs/`. Run all automated checks with `python -m pytest -v`. To run the four supplied synthetic claims, use `python -m src.pipeline --synthetic-dataset data/synthetic-dataset`; each schema-valid result is written to `outputs/`.
+
+Damage detection uses a local YOLO checkpoint when one is supplied. Set `VERICLAIM_YOLO_MODEL` and `VERICLAIM_YOLO_WEIGHTS` in a local `.env` using `.env.example`; install Ultralytics separately if needed. Without weights, SVG files use a low-confidence heuristic that reports explicit red vector marks as candidate regions; it does not claim they are confirmed damage. Raster photos have no damage result without a local damage-trained checkpoint. The sample estimate contains a stated total but no itemized repair prices, so the extractor does not invent line items. Fraud scoring and consistency auditing are outside Part 1; since the schema requires those fields, outputs use explicit placeholders that say both stages were not assessed.
+
+The exact inspected input fields, schema requirements, and format caveats are recorded in [docs/part1-inspection.md](docs/part1-inspection.md).

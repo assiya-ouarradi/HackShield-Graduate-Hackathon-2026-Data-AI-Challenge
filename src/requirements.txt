@@ -1,0 +1,9 @@
+pydantic>=2.0
+jsonschema>=4.20
+filetype>=1.2
+pdfplumber>=0.11
+Pillow>=10.0
+cairosvg>=2.7
+pytest>=8.0
+# Optional local inference backend. It also requires locally supplied weights.
+# Install separately with: python -m pip install ultralytics
